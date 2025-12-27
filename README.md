@@ -1,18 +1,31 @@
-# Тесты для сайта Saucedemo.com
+# Автоматизированные тесты для сайта Saucedemo.com
 
-Автоматизированные тесты для страницы логина сайта https://www.saucedemo.com/ с использованием Selenium, Page Object Model и Allure отчетов.
+![Python](https://img.shields.io/badge/python-3.10-blue)
+![Selenium](https://img.shields.io/badge/selenium-4.16.0-green)
+![Docker](https://img.shields.io/badge/docker-enabled-blue)
 
-## Требования
-- Python 3.10
-- Docker (для контейнеризации)
-- Chrome браузер (для локального запуска)
+Этот проект содержит автоматизированные тесты для проверки функциональности авторизации на сайте [Saucedemo.com](https://www.saucedemo.com/). Тесты проверяют различные сценарии входа в систему с использованием фреймворка Selenium и генерируют подробные отчеты с помощью Allure.
 
-## Установка и запуск
+##  Что тестируется
 
-### Локальный запуск
-1. Создайте виртуальное окружение:
-```bash
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# или
-venv\Scripts\activate    # Windows
+-  Успешный вход стандартного пользователя
+-  Вход с неверным паролем
+-  Вход заблокированного пользователя
+-  Попытка входа с пустыми полями
+-  Вход пользователя с искусственными задержками (performance_glitch_user)
+
+##  Требования
+
+- **Python 3.10** или новее
+- **Docker** (для запуска в контейнере)
+- **Git** (для клонирования репозитория)
+- **Браузер Chrome** (для локального запуска)
+
+##  Быстрый старт
+
+### Локальный запуск (рекомендуется для разработки)
+
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone https://github.com/DutForz/sauceDemo.git
+   cd sauceDemo
