@@ -14,11 +14,9 @@ def driver():
     chrome_options.add_argument("--disable-gpu")
     chrome_options.add_argument("--remote-debugging-port=9222")
     chrome_options.add_argument("--disable-software-rasterizer")
-    
-    # Для Docker используем системный Chrome
+
     chrome_options.binary_location = "/usr/bin/google-chrome"
-    
-    # Используем системный ChromeDriver в Docker
+
     service = Service(executable_path="/usr/bin/chromedriver")
     
     driver = webdriver.Chrome(service=service, options=chrome_options)

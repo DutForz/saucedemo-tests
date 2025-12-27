@@ -2,7 +2,7 @@ FROM python:3.10-slim
 
 WORKDIR /app
 
-# Установка Chromium и ChromeDriver для Linux
+
 RUN apt-get update && \
     apt-get install -y \
     wget \
@@ -33,25 +33,19 @@ RUN apt-get update && \
     chromium && \
     rm -rf /var/lib/apt/lists/*
 
-# Создаем символические ссылки для совместимости
 RUN ln -sf /usr/bin/chromium /usr/bin/google-chrome || true
 
-# Установка Python зависимостей
 COPY requirements.txt .
 RUN pip install -r requirements.txt --no-cache-dir
 
-# Копирование проекта
 COPY . .
 
-# Создание директорий
 RUN mkdir -p allure-results screenshots && \
     chmod -R 755 .
 
-# Настройка путей
 ENV PYTHONPATH=/app
 ENV PATH="/usr/bin:${PATH}"
 
-# Проверка установки Chromium и ChromeDriver
 RUN chromium --version && \
     chromedriver --version
 

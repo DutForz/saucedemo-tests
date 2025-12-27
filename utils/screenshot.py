@@ -2,7 +2,7 @@ import os
 import allure
 
 def take_screenshot(driver, name):
-    """Делает скриншот и прикрепляет его к Allure отчету"""
+
     if not os.path.exists("allure-results"):
         os.makedirs("allure-results")
     
