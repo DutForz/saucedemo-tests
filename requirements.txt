@@ -1,0 +1,7 @@
+selenium==4.16.0
+pytest==7.4.3
+allure-pytest==2.13.5
+allure-python-commons==2.13.5
+# Удаляем webdriver-manager - он не нужен в Docker
+requests==2.31.0
+packaging==23.2
